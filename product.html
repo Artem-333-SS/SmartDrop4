@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Товар</title>
+</head>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<body>
+
+<div id="product"></div>
+<button onclick="addToCart()">В кошик</button>
+
+<script>
+const id = new URLSearchParams(window.location.search).get('id');
+
+fetch('http://localhost:5000/api/products')
+  .then(res => res.json())
+  .then(data => {
+    const p = data.find(x => x._id === id);
+
+    document.getElementById('product').innerHTML = `
+      <img src="images/${p.image}" width="200">
+      <h2>${p.title}</h2>
+      <p>${p.description}</p>
+      <p>${p.price} zł</p>
+    `;
+  });
+
+function addToCart() {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.push(id);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  alert('Додано');
+}
+</script>
+
+</body>
+</html>

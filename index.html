@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDrop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="logo-link" href="index.html"><h1>SmartDrop</h1></a>
+
+    <nav>
+      <a href="index.html">Головна</a>
+
+      <a class="cart-link" href="cart.html">
+        Кошик
+        <span id="cart-count">0</span>
+      </a>
+
+      <a href="about.html">Про нас</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="products"></div>
+  </main>
+
+  <script>
+    function updateCartCount() {
+      const cart = (JSON.parse(localStorage.getItem("cart")) || [])
+        .filter((item) => item && item !== "null" && typeof item === "object" && item.title);
+      const cartCount = document.getElementById("cart-count");
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      if (cartCount) {
+        cartCount.textContent = cart.length;
+
+        if (cart.length === 0) {
+          cartCount.style.display = "none";
+        } else {
+          cartCount.style.display = "flex";
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("products");
+
+      products.forEach((product) => {
+        container.innerHTML += `
+          <div class="card">
+            <img src="Photo/${product.image}" alt="${product.title}">
+
+            <div class="card-content">
+              <h3>${product.title}</h3>
+              <p class="price">${product.price}</p>
+              <p class="description">${product.description}</p>
+
+              <button onclick="addToCart('${product.title}', '${product.price}')">
+                Додати в кошик
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      updateCartCount();
+    });
+
+    function addToCart(title, price) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      cart.push({
+        title: title,
+        price: price
+      });
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      updateCartCount();
+
+      alert("Товар додано");
+    }
+  </script>
+</body>
+</html>
